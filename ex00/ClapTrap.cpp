@@ -6,7 +6,7 @@
 /*   By: strieste <strieste@student.42.ch>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 07:50:22 by strieste          #+#    #+#             */
-/*   Updated: 2026/03/09 13:19:06 by strieste         ###   ########.fr       */
+/*   Updated: 2026/03/16 14:04:03 by strieste         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,9 @@ ClapTrap::ClapTrap(): _name("DefaultPlayer"), _hitPoint(10), _energyPoint(10), _
 ClapTrap::ClapTrap(ClapTrap const &copy)
 {
 	std::cout << "[ INFO ] Copy constructor called" << std::endl;
-	(*this) = copy;
+	(*this)._attackDamage = copy._attackDamage;
+	(*this)._hitPoint = copy._hitPoint;
+	(*this)._energyPoint = copy._energyPoint;
 	return ;
 }
 
@@ -58,10 +60,9 @@ void	ClapTrap::attack(const std::string& target)
 {
 	if (this->_energyPoint <= 0)
 		std::cout << "ClapTrap " << this->_name << " no energy point !" << std::endl;
-	else if (this->_hitPoint <= 0)
-		std::cout << "ClapTrap " << this->_name << " can't attack hitpoint " << this->_hitPoint << std::endl;
 	else
 	{
+		this->_energyPoint--;
 		std::cout << "ClapTrap " << this->_name << " attack " << target
 		<< " , causing " << this->_attackDamage << " point of damage !" << std::endl;
 	}
@@ -70,8 +71,19 @@ void	ClapTrap::attack(const std::string& target)
 
 void	ClapTrap::takeDamage(unsigned int amount)
 {
-	std::cout << "ClapTrap " << this->_name << " takes " << amount
-	<< " points of damage !" << std::endl;
+	if (amount >= this->_hitPoint)
+	{
+		std::cout << "ClapTrap " << this->_name << " takes " << amount
+		<< " points of damage, is dead !" << std::endl;
+		this->_hitPoint = 0;
+		return ;
+	}
+	else
+	{
+		std::cout << "ClapTrap " << this->_name << " takes " << amount
+		<< " points of damage !" << std::endl;
+		this->_hitPoint -= amount;
+	}
 	return ;
 }
 
@@ -81,6 +93,8 @@ void	ClapTrap::beRepaired(unsigned int amount)
 		std::cout << "ClapTrap " << this->_name << " can't regenerate cause energy point less than 1" << std::endl;
 	else
 	{
+		this->_energyPoint--;
+		this->_hitPoint += amount;
 		std::cout << "ClapTrap " << this->_name << " has regenerated " << amount
 		<< " health points !" << std::endl;
 	}

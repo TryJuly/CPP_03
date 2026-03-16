@@ -6,7 +6,7 @@
 /*   By: strieste <strieste@student.42.ch>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 12:53:54 by strieste          #+#    #+#             */
-/*   Updated: 2026/03/09 13:16:06 by strieste         ###   ########.fr       */
+/*   Updated: 2026/03/16 14:26:25 by strieste         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,9 @@ FragTrap::FragTrap(): ClapTrap()
 FragTrap::FragTrap(FragTrap const &copy)
 {
 	std::cout << "[ INFO ] FragTrap Copy constructor called" << std::endl;
-	(*this) = copy;
+	(*this)._attackDamage = copy._attackDamage;
+	(*this)._energyPoint = copy._energyPoint;
+	(*this)._hitPoint = copy._hitPoint;
 	return ;
 }
 

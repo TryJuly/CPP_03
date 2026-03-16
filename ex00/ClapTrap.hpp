@@ -6,7 +6,7 @@
 /*   By: strieste <strieste@student.42.ch>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 07:50:25 by strieste          #+#    #+#             */
-/*   Updated: 2026/03/09 13:19:21 by strieste         ###   ########.fr       */
+/*   Updated: 2026/03/16 13:55:55 by strieste         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,10 @@ class ClapTrap
 		void	beRepaired(unsigned int amount);
 
 	private:
-		std::string _name;
-		int	_hitPoint;
-		int	_energyPoint;
-		int	_attackDamage;
+		std::string	_name;
+		unsigned int	_hitPoint;
+		unsigned int	_energyPoint;
+		unsigned int	_attackDamage;
 };
 
 #endif

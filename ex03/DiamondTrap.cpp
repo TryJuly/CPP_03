@@ -6,7 +6,7 @@
 /*   By: strieste <strieste@student.42.ch>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 13:35:53 by strieste          #+#    #+#             */
-/*   Updated: 2026/03/09 14:39:22 by strieste         ###   ########.fr       */
+/*   Updated: 2026/03/16 14:35:49 by strieste         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,6 @@ DiamondTrap&	DiamondTrap::operator=(DiamondTrap const &copy)
 
 void	DiamondTrap::whoAmI()
 {
-	std::cout << "My name: " << this->_name << "ClapTrap name: " << ClapTrap::_name << std::endl;
+	std::cout << "My name: " << this->_name << ", ClapTrap name: " << ClapTrap::_name << std::endl;
 	return ;
 }

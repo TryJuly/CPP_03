@@ -6,7 +6,7 @@
 /*   By: strieste <strieste@student.42.ch>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 09:08:16 by strieste          #+#    #+#             */
-/*   Updated: 2026/03/09 12:59:55 by strieste         ###   ########.fr       */
+/*   Updated: 2026/03/16 14:29:42 by strieste         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,9 @@ ScavTrap::ScavTrap(): ClapTrap()
 ScavTrap::ScavTrap(ScavTrap const &copy)
 {
 	std::cout << "[ INFO ] ScavTrap Copy constructor called" << std::endl;
-	(*this) = copy;
+	(*this)._energyPoint = copy._energyPoint;
+	(*this)._attackDamage = copy._attackDamage;
+	(*this)._hitPoint = copy._hitPoint;
 	return ;
 }
 
@@ -55,10 +57,11 @@ ScavTrap& ScavTrap::operator=(ScavTrap const &copy)
 
 void	ScavTrap::attack(const std::string& target)
 {
-	if (this->_energyPoint == 0)
+	if (this->_energyPoint <= 0)
 		std::cout << "ScavTrap " << this->_name << " no energy point !" << std::endl;
 	else
 	{
+		this->_energyPoint--;
 		std::cout << "ScavTrap " << this->_name << " attack " << target
 		<< " , causing " << this->_attackDamage << " point of damage !" << std::endl;
 	}

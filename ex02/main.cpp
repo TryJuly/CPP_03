@@ -6,7 +6,7 @@
 /*   By: strieste <strieste@student.42.ch>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 07:50:27 by strieste          #+#    #+#             */
-/*   Updated: 2026/03/09 13:15:32 by strieste         ###   ########.fr       */
+/*   Updated: 2026/03/16 14:23:48 by strieste         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ int	main(void)
 	player3.attack("coche");
 	std::cout << std::endl;
 	player3.beRepaired(1000);
+	std::cout << std::endl;
+	player3.highFivesGuys();
 	std::cout << std::endl;
 
 	return (0);
